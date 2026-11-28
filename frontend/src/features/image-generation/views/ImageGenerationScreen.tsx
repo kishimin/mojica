@@ -4,6 +4,16 @@ import ImageUploadForm from "../components/ImageUploadForm/ImageUploadForm";
 import Paper from "@/components/Paper/Paper";
 import { useI18n } from "@/hooks/use-i18n";
 import { imageGenerationScreenMessages, imageModeMessages } from "@/i18n/messages";
+import type { Locale } from "@/types/i18n";
+
+const advertisementLabel = (locale: Locale) => {
+  switch (locale) {
+    case "ja":
+      return "広告";
+    case "en":
+      return "Advertisement";
+  }
+};
 
 /** Renders the localized image-generation page body. */
 const ImageGenerationScreen = () => {
@@ -47,6 +57,9 @@ const ImageGenerationScreen = () => {
         >
           {mode === "text" ? <ImageGenerationForm locale={locale} /> : <ImageUploadForm locale={locale} />}
         </Paper>
+        <aside className={"min-h-32 px-4 text-center text-xs text-muted-foreground"}>
+          {advertisementLabel(locale)}
+        </aside>
       </div>
     </main>
   );
