@@ -10,6 +10,17 @@ describe("広告表示", () => {
     expect(screen.getByText("広告", { exact: true })).toBeVisible();
   });
 
-  test.todo("英語の画面で広告領域を示す");
-  test.todo("広告が利用できなくても画像生成を妨げない");
+  test("英語の画面で広告領域を示す", () => {
+    setupWithProviders(<ImageGenerationScreen />, "en");
+
+    expect(screen.getByText("Advertisement", { exact: true })).toBeVisible();
+  });
+
+  test("画像モードでも広告領域を示す", async () => {
+    const { user } = setupWithProviders(<ImageGenerationScreen />, "ja");
+
+    await user.click(screen.getByRole("radio", { name: "画像を文字で描く" }));
+
+    expect(screen.getByText("広告", { exact: true })).toBeVisible();
+  });
 });
