@@ -25,8 +25,8 @@ export const imageGenerationSelectors = {
   imageForeground: { ja: /絵柄に使う文字/, en: /Pattern characters/ },
   imageBackground: { ja: /背景に使う文字/, en: /Background characters/ },
   heading: {
-    ja: /文字で、文字を描く。/,
-    en: /Draw letters with letters\./,
+    ja: /文字で描く。/,
+    en: /Draw with text\./,
   },
   textLabel: {
     ja: /描画する文字列/,

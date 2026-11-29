@@ -37,7 +37,7 @@ const ImageUploadForm = ({ locale }: Props) => {
   const [pattern, setPattern] = useState("");
   const [background, setBackground] = useState("");
   const [patternColor, setPatternColor] = useState("#000000");
-  const [backgroundColor, setBackgroundColor] = useState("#ffffff");
+  const [backgroundColor, setBackgroundColor] = useState("#FFFFFF");
   const remainingRetryAfterSeconds = useRetryAfterCountdown(retryAfterSeconds);
   const upload = usePostImagesFrameFile();
   const messages = imageModeMessages[locale];
@@ -211,8 +211,6 @@ const ImageUploadForm = ({ locale }: Props) => {
           revalidateField("backgroundColor", value);
         }}
       />
-
-      <p className={"text-xs text-helper-foreground"}>{messages.outputType}</p>
 
       <GenerateButton state={toGenerateButtonState({
         isPending: upload.isPending,

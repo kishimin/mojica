@@ -135,7 +135,7 @@ const ImageGenerationForm = ({ locale }: ImageGenerationFormProps) => {
             {messages.download}
           </Button>
         </div>
-      ) : <p>{messages.previewPlaceholder}</p>}
+      ) : <p className={"flex min-h-40 items-center justify-center rounded-lg border border-input bg-muted/30 p-4 text-center text-sm text-muted-foreground"}>{messages.previewPlaceholder}</p>}
     </form>
   );
 };

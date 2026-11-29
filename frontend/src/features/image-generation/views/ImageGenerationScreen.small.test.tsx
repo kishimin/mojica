@@ -11,6 +11,25 @@ const renderScreen = (locale: Locale) =>
   setupWithProviders(<ImageGenerationScreen />, locale);
 
 describe("ImageGenerationScreen", () => {
+  test("画像モードの背景色は文字モードと同じ表記で初期表示する", async () => {
+    const { user } = renderScreen("ja");
+    expect(screen.getByRole("textbox", { name: "敷き詰める文字の色" })).toHaveValue("#FFFFFF");
+    await user.click(screen.getByRole("radio", { name: "画像を文字で描く" }));
+    expect(screen.getByRole("textbox", { name: "背景の文字色" })).toHaveValue("#FFFFFF");
+  });
+
+  test.each([
+    ["ja", "文字で描く。", "画像を文字で描く", "文字を文字で描く"],
+    ["en", "Draw with text.", "Draw images with text", "Draw text with text"],
+  ] as const)("%sでは作成方法を変えても見出しが変わらない", async (locale, title, imageMode, textMode) => {
+    const { user } = renderScreen(locale);
+    expect(screen.getByRole("heading", { name: title })).toBeVisible();
+    await user.click(screen.getByRole("radio", { name: imageMode }));
+    expect(screen.getByRole("heading", { name: title })).toBeVisible();
+    await user.click(screen.getByRole("radio", { name: textMode }));
+    expect(screen.getByRole("heading", { name: title })).toBeVisible();
+  });
+
   test("画像モードへ切り替えられる", async () => {
     const { user } = renderScreen("ja");
 
@@ -280,11 +299,11 @@ describe("ImageGenerationScreen", () => {
     expect(color).not.toHaveAttribute("aria-invalid", "true");
   });
 
-  test("画像モードでは標準画像で生成することを案内する", async () => {
+  test("画像モードに標準画像という誤解を招く案内を表示しない", async () => {
     const { user } = renderScreen("ja");
     await user.click(screen.getByRole("radio", { name: "画像を文字で描く" }));
 
-    expect(screen.getByText("画像モードでは標準画像を生成します。")).toBeVisible();
+    expect(screen.queryByText("画像モードでは標準画像を生成します。")).not.toBeInTheDocument();
     expect(screen.queryByRole("combobox", { name: "画像タイプ" })).not.toBeInTheDocument();
   });
 
@@ -308,7 +327,7 @@ describe("ImageGenerationScreen", () => {
       renderScreen("ja");
 
       expect(
-        screen.getByRole("heading", { name: "文字で、文字を描く。" }),
+        screen.getByRole("heading", { name: "文字で描く。" }),
       ).toBeVisible();
     });
 
@@ -328,7 +347,7 @@ describe("ImageGenerationScreen", () => {
       renderScreen("en");
 
       expect(
-        screen.getByRole("heading", { name: "Draw letters with letters." }),
+        screen.getByRole("heading", { name: "Draw with text." }),
       ).toBeVisible();
     });
 

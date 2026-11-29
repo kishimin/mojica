@@ -12,8 +12,8 @@ const openPage = (path: string) => {
 
 describe("privacy policy", () => {
   test.each([
-    ["ja", "トップページへ戻る", "文字で、文字を描く。"],
-    ["en", "Back to home", "Draw letters with letters."],
+    ["ja", "トップページへ戻る", "文字で描く。"],
+    ["en", "Back to home", "Draw with text."],
   ])("%sのプライバシーポリシーからトップページへ戻る", async (locale, link, heading) => {
     localStorage.setItem("locale", locale);
     const { user } = openPage("/privacy");
