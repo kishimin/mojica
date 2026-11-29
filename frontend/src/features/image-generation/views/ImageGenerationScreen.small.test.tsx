@@ -11,6 +11,13 @@ const renderScreen = (locale: Locale) =>
   setupWithProviders(<ImageGenerationScreen />, locale);
 
 describe("ImageGenerationScreen", () => {
+  test("画像モードの背景色は文字モードと同じ表記で初期表示する", async () => {
+    const { user } = renderScreen("ja");
+    expect(screen.getByRole("textbox", { name: "敷き詰める文字の色" })).toHaveValue("#FFFFFF");
+    await user.click(screen.getByRole("radio", { name: "画像を文字で描く" }));
+    expect(screen.getByRole("textbox", { name: "背景の文字色" })).toHaveValue("#FFFFFF");
+  });
+
   test.each([
     ["ja", "文字で描く。", "画像を文字で描く", "文字を文字で描く"],
     ["en", "Draw with text.", "Draw images with text", "Draw text with text"],
