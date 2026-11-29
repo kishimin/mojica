@@ -1,10 +1,16 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ImageGenerationForm from "../components/ImageGenerationForm/ImageGenerationForm";
 import ImageUploadForm from "../components/ImageUploadForm/ImageUploadForm";
 import Paper from "@/components/Paper/Paper";
 import { useI18n } from "@/hooks/use-i18n";
 import { imageGenerationScreenMessages, imageModeMessages } from "@/i18n/messages";
 import type { Locale } from "@/types/i18n";
+
+declare global {
+  interface Window {
+    adsbygoogle?: Array<Record<string, never>>;
+  }
+}
 
 const advertisementLabel = (locale: Locale) => {
   switch (locale) {
@@ -21,6 +27,25 @@ const ImageGenerationScreen = () => {
   const messages = imageGenerationScreenMessages[locale];
   const modeMessages = imageModeMessages[locale];
   const [mode, setMode] = useState<"text" | "image">("text");
+  const clientId = import.meta.env.VITE_ADSENSE_CLIENT_ID;
+  const slotId = import.meta.env.VITE_ADSENSE_SLOT_ID;
+
+  useEffect(() => {
+    if (!clientId || !slotId) return;
+    const script = document.createElement("script");
+    script.async = true;
+    script.crossOrigin = "anonymous";
+    script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(clientId)}`;
+    script.onload = () => {
+      try {
+        (window.adsbygoogle ??= []).push({});
+      } catch {
+        // An optional advertisement must not interrupt image generation.
+      }
+    };
+    const timer = window.setTimeout(() => { document.head.appendChild(script); }, 0);
+    return () => { window.clearTimeout(timer); script.remove(); };
+  }, [clientId, slotId]);
 
   return (
     <main className={"min-w-0 flex-1 px-0 pt-8 md:px-6 md:pt-12"}>
@@ -59,6 +84,7 @@ const ImageGenerationScreen = () => {
         </Paper>
         <aside className={"min-h-32 px-4 text-center text-xs text-muted-foreground"}>
           {advertisementLabel(locale)}
+          {clientId && slotId ? <ins className={"adsbygoogle block"} data-ad-client={clientId} data-ad-slot={slotId} data-ad-format={"auto"} data-full-width-responsive={"true"} /> : null}
         </aside>
       </div>
     </main>
