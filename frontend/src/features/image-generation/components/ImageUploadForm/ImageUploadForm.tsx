@@ -212,8 +212,6 @@ const ImageUploadForm = ({ locale }: Props) => {
         }}
       />
 
-      <p className={"text-xs text-helper-foreground"}>{messages.outputType}</p>
-
       <GenerateButton state={toGenerateButtonState({
         isPending: upload.isPending,
         isSubmitting: false,

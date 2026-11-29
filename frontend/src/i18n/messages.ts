@@ -240,7 +240,6 @@ type ImageModeMessages = {
   selectImage: string;
   imageRequired: string;
   imageOutputTooLarge: string;
-  outputType: string;
   pattern: string;
   background: string;
   patternColor: string;
@@ -260,7 +259,6 @@ export const imageModeMessages = {
     imageHelp: "PNG、JPEG、WebP形式で、2 MiB以下の静止画像を選んでください。",
     imageRequired: "画像を選択してください",
     imageOutputTooLarge: "元画像の縦横のサイズを小さくして、もう一度お試しください。",
-    outputType: "画像モードでは標準画像を生成します。",
     pattern: "絵柄に使う文字",
     background: "背景に使う文字",
     patternColor: "絵柄の文字色",
@@ -278,7 +276,6 @@ export const imageModeMessages = {
     imageHelp: "Choose a non-animated PNG, JPEG, or WebP up to 2 MiB.",
     imageRequired: "Choose an image",
     imageOutputTooLarge: "Reduce the source image dimensions and try again.",
-    outputType: "Image mode generates a standard image.",
     pattern: "Pattern characters",
     background: "Background characters",
     patternColor: "Pattern color",
