@@ -9,7 +9,6 @@ import {
   type ImageGenerationPage,
 } from "../pages/image-generation-page.ts";
 import { notFoundPage, type NotFoundPage } from "../pages/not-found-page.ts";
-import { siteVerificationPage, type SiteVerificationPage } from "../pages/site-verification-page.ts";
 
 /** Shared Playwright fixture entry point for E2E tests. */
 type E2EOptions = {
@@ -21,7 +20,6 @@ type E2EFixtures = {
   imageGenerationPage: ImageGenerationPage;
   notFoundPage: NotFoundPage;
   errorFallbackPage: ErrorFallbackPage;
-  siteVerificationPage: SiteVerificationPage;
 };
 
 export const test = base.extend<E2EOptions & E2EFixtures>({
@@ -43,9 +41,6 @@ export const test = base.extend<E2EOptions & E2EFixtures>({
   },
   errorFallbackPage: async ({ page }, provide) => {
     await provide(errorFallbackPage(page));
-  },
-  siteVerificationPage: async ({ request }, provide) => {
-    await provide(siteVerificationPage(request));
   },
 });
 
