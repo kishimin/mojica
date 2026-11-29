@@ -1,5 +1,13 @@
 # React + TypeScript + Vite
 
+## Advertising configuration
+
+Advertising remains disabled unless both `VITE_ADSENSE_CLIENT_ID` and
+`VITE_ADSENSE_SLOT_ID` are set at build time. Before enabling them, configure
+and publish Google's consent message for the site, confirm the applicable
+consent choices, and verify the AdSense account and site are approved.
+Validate consent and ad delivery in the deployed environment before release.
+
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
 Currently, two official plugins are available:
