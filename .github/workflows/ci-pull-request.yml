@@ -4,6 +4,7 @@ on:
   pull_request:
     branches:
       - main
+      - feature/50-image-mode
 
 permissions:
   checks: write
@@ -222,6 +223,18 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Check acceptance test integrity
+        run: |
+          base=$(git merge-base "origin/$GITHUB_BASE_REF" HEAD)
+          changed=$(git diff --name-only --diff-filter=MDR "$base" HEAD -- ../acceptance/)
+          if [ -n "$changed" ]; then
+            echo "Acceptance tests must not be modified, deleted, or renamed:"
+            echo "$changed"
+            exit 1
+          fi
 
       - uses: oven-sh/setup-bun@v2
         with:
@@ -251,6 +264,9 @@ jobs:
 
       - name: Vitest coverage (Small+Medium)
         run: bun run test:coverage:pr
+
+      - name: Run desktop acceptance tests
+        run: bunx playwright test --config=playwright.acceptance.config.ts --project=desktop
 
       - name: Upload coverage report
         if: ${{ !cancelled() && hashFiles('frontend/coverage/**') != '' }}
