@@ -299,11 +299,11 @@ describe("ImageGenerationScreen", () => {
     expect(color).not.toHaveAttribute("aria-invalid", "true");
   });
 
-  test("画像モードでは標準画像で生成することを案内する", async () => {
+  test("画像モードに標準画像という誤解を招く案内を表示しない", async () => {
     const { user } = renderScreen("ja");
     await user.click(screen.getByRole("radio", { name: "画像を文字で描く" }));
 
-    expect(screen.getByText("画像モードでは標準画像を生成します。")).toBeVisible();
+    expect(screen.queryByText("画像モードでは標準画像を生成します。")).not.toBeInTheDocument();
     expect(screen.queryByRole("combobox", { name: "画像タイプ" })).not.toBeInTheDocument();
   });
 
