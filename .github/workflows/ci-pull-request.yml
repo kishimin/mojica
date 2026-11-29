@@ -4,6 +4,7 @@ on:
   pull_request:
     branches:
       - main
+      - feature/50-image-mode
 
 permissions:
   checks: write
