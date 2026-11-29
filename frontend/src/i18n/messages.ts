@@ -98,7 +98,6 @@ export const imageGenerationFormMessages = {
 } satisfies Record<Locale, ImageGenerationFormMessages>;
 
 type ImageGenerationScreenMessages = {
-  heading: string;
   description: string;
   textHelper: string;
   characterHelper: string;
@@ -107,7 +106,6 @@ type ImageGenerationScreenMessages = {
 
 export const imageGenerationScreenMessages = {
   ja: {
-    heading: "文字で、文字を描く。",
     description:
       "好きな文字と2つの色を組み合わせて、文字アート画像を生成します。",
     textHelper: "1〜64文字",
@@ -115,7 +113,6 @@ export const imageGenerationScreenMessages = {
     downloadHelper: "生成した画像を確認してからダウンロードできます。",
   },
   en: {
-    heading: "Draw letters with letters.",
     description:
       "Combine your favorite characters and two colors to generate text art.",
     textHelper: "1–64 characters",
