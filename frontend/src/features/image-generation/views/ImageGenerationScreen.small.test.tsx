@@ -11,6 +11,18 @@ const renderScreen = (locale: Locale) =>
   setupWithProviders(<ImageGenerationScreen />, locale);
 
 describe("ImageGenerationScreen", () => {
+  test.each([
+    ["ja", "文字で描く。", "画像を文字で描く", "文字を文字で描く"],
+    ["en", "Draw with text.", "Draw images with text", "Draw text with text"],
+  ] as const)("%sでは作成方法を変えても見出しが変わらない", async (locale, title, imageMode, textMode) => {
+    const { user } = renderScreen(locale);
+    expect(screen.getByRole("heading", { name: title })).toBeVisible();
+    await user.click(screen.getByRole("radio", { name: imageMode }));
+    expect(screen.getByRole("heading", { name: title })).toBeVisible();
+    await user.click(screen.getByRole("radio", { name: textMode }));
+    expect(screen.getByRole("heading", { name: title })).toBeVisible();
+  });
+
   test("画像モードへ切り替えられる", async () => {
     const { user } = renderScreen("ja");
 
